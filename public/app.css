@@ -121,11 +121,11 @@ body{
 .toolbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
 .status-badge{
-  display:inline-grid;place-items:center;width:30px;height:30px;
-  border-radius:50%;background:var(--paper-2);color:var(--muted);
+  display:inline-grid;place-items:center;width:34px;height:34px;
+  border-radius:var(--r-sm);background:var(--paper);color:var(--muted);
   border:1px solid var(--line);cursor:default;
 }
-.status-badge .ico{width:16px;height:16px}
+.status-badge .ico{width:17px;height:17px}
 .status-badge[data-state="valid"]{background:var(--ok-bg);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 25%,transparent)}
 .status-badge[data-state="invalid"]{background:var(--danger-bg);color:var(--danger);border-color:color-mix(in srgb,var(--danger) 25%,transparent)}
 .status-badge[data-state="warn"]{background:var(--warn-bg);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 25%,transparent)}
