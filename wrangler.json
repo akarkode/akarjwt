@@ -1,0 +1,14 @@
+{
+  "name": "akarjwt",
+  "compatibility_date": "2026-12-06",
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    {
+      "pattern": "jwt.akarkode.com",
+      "zone_name": "akarkode.com",
+      "custom_domain": true
+    }
+  ]
+}
