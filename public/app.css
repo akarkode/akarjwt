@@ -92,8 +92,23 @@ body{
 .stage{
   position:relative;z-index:1;
   flex:1;
-  display:grid;place-items:center;
-  padding:28px 20px 14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:22px 20px 12px;
+}
+
+.seo-intro{
+  width:100%;max-width:740px;text-align:center;
+  padding:0 6px;
+}
+.seo-intro h1{
+  margin:0 0 6px;
+  font:800 clamp(1.25rem,2.4vw,1.55rem)/1.2 var(--sans);
+  letter-spacing:-.025em;color:var(--ink);
+}
+.seo-intro p{
+  margin:0;
+  font:400 .875rem/1.55 var(--sans);
+  color:var(--muted);
 }
 
 .debugger-shell{
@@ -376,18 +391,47 @@ body{
 .btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 
 @media (max-width:1240px){
-  .theme-fab{position:relative;top:auto;right:auto;justify-self:end;margin-bottom:10px}
+  .theme-fab{position:relative;top:auto;right:auto;align-self:flex-end;margin-bottom:-4px}
   .stage{padding:16px 16px 12px}
 }
 
 @media (max-width:900px){
-  .stage{display:grid;justify-items:stretch}
+  .stage{justify-content:flex-start}
   .debugger{grid-template-columns:1fr;padding:12px}
-  .encoded-panel{min-height:260px}
-  .token-wrap{min-height:210px}
+  .encoded-panel{min-height:240px}
+  .token-wrap{min-height:190px}
   .asym-grid{grid-template-columns:1fr}
   .modal-backdrop{padding:12px}
   .modal-card{height:88vh}
+}
+
+@media (max-width:768px){
+  body{overflow-x:hidden}
+  .stage{padding:14px 12px 10px;gap:12px}
+  .seo-intro{padding:0 2px}
+  .seo-intro h1{font-size:1.2rem}
+  .seo-intro p{font-size:.8125rem;line-height:1.5}
+  .toolbar{padding:12px 14px;gap:10px}
+  .toolbar-left{width:100%}
+  .toolbar-right{width:100%;justify-content:space-between;gap:8px}
+  .alg-pick{flex:1;min-width:0}
+  .alg-pick select{min-height:40px;font-size:.875rem}
+  .act-btn,.status-badge,.icon-btn{width:40px;height:40px}
+  .act-btn.sm{width:36px;height:36px}
+  .secret-btn{width:36px;height:36px}
+  .secret-input{padding-right:84px;min-height:42px;font-size:.9rem}
+  .json-input,.pem-input,.token-view,.token-input{font-size:.84rem}
+  .panel{padding:12px}
+  .encoded-panel{min-height:220px}
+  .token-wrap{min-height:175px}
+  .modal-backdrop{padding:10px}
+  .modal-card{height:calc(100vh - 20px);height:calc(100dvh - 20px);padding:12px;border-radius:var(--r)}
+  .notice-pop{left:12px;right:12px;bottom:12px;width:auto}
+  .foot{padding:10px 14px 18px;gap:6px 8px;font-size:.78rem}
+}
+
+@media (hover:none){
+  [data-tip]:hover::after,[data-tip]:focus-visible::after{opacity:0}
 }
 
 @media (prefers-reduced-motion:reduce){

@@ -24,8 +24,10 @@ public/
   app.css        Grid background, blue palette, light and dark theme tokens
   app.js         Web Crypto JWT encode, decode, verify, and UI bindings
   bg.js          Lightweight interactive canvas node background
-  index.html     Centered desktop debugger layout and privacy notice dialog
+  index.html     Centered desktop debugger layout, SEO intro, and privacy dialog
   logo.svg       akarkode vector mark
+  robots.txt     Search crawler policy referencing sitemap.xml
+  sitemap.xml    Sitemap for https://jwt.akarkode.com/
   theme.js       Pre-paint theme initialization
 wrangler.json    Cloudflare Workers static assets & custom domain config
 ```
