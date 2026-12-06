@@ -12,7 +12,7 @@ Most online JWT tools work fine until you have to inspect a real production toke
 - **Color-coded token view.** Header, payload, and signature segments stay visually separated while remaining editable in place.
 - **Web Crypto signing & verification.** Supports HMAC (`HS256`, `HS384`, `HS512`), RSASSA-PKCS1-v1_5 (`RS256`, `RS384`, `RS512`), RSA-PSS (`PS256`, `PS384`, `PS512`), and ECDSA (`ES256`, `ES384`, `ES512`).
 - **Local keypair generator.** When testing RSA or ECDSA algorithms, you can generate an ephemeral SPKI/PKCS#8 keypair right in the browser instead of switching to a terminal.
-- **Light & dark themes.** Follows the blue-on-paper grid palette from `akarblog`, with a toggle in the top bar that remembers your preference.
+- **Light & dark themes.** Defaults to a warm paper-and-blue grid palette with a corner toggle to switch into a softer slate dark theme.
 - **First-visit privacy notice.** Shows a small floating notice on first load confirming that `jwt.akarkode.com` processes everything locally.
 
 ## Project layout

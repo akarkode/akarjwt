@@ -43,7 +43,8 @@
     notice: $("local-notice"),
     noticeOpen: $("notice-open"),
     noticeClose: $("notice-close"),
-    noticeX: $("notice-x")
+    noticeX: $("notice-x"),
+    year: $("year")
   };
 
   const enc = new TextEncoder();
@@ -498,7 +499,7 @@
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("akarjwt_theme", theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === "dark" ? "#060e1d" : "#f2f1ec";
+    if (meta) meta.content = theme === "dark" ? "#171b22" : "#f2f1ec";
   };
 
   const dismissNotice = () => {
@@ -578,6 +579,10 @@
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && !el.notice.hidden) dismissNotice();
   });
+
+  if (el.year) {
+    el.year.textContent = String(new Date().getFullYear());
+  }
 
   if (!localStorage.getItem("akarjwt_notice_v1")) {
     el.notice.hidden = false;
