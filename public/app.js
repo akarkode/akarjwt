@@ -29,6 +29,7 @@
     hmacBox: $("hmac-box"),
     asymBox: $("asym-box"),
     secretInput: $("secret-input"),
+    secretToggle: $("secret-toggle"),
     secretB64: $("secret-b64"),
     pubKey: $("pub-key"),
     privKey: $("priv-key"),
@@ -531,6 +532,13 @@
   };
 
   el.secretInput.addEventListener("input", handleSecretOrPubChange);
+  el.secretToggle.addEventListener("click", () => {
+    const show = el.secretInput.type === "password";
+    el.secretInput.type = show ? "text" : "password";
+    el.secretToggle.setAttribute("aria-pressed", String(show));
+    el.secretToggle.setAttribute("aria-label", show ? "Hide secret" : "Show secret");
+    el.secretToggle.title = show ? "Hide secret" : "Show secret";
+  });
   el.secretB64.addEventListener("change", handleSecretOrPubChange);
   el.pubKey.addEventListener("input", () => {
     autoKeys = false;

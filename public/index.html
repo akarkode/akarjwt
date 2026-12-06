@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>akarjwt · Local JWT Debugger</title>
+<title>jwt · akarkode</title>
 <meta name="description" content="Encode, decode, and verify JSON Web Tokens 100% locally in your browser via Web Crypto API.">
 <meta name="theme-color" content="#f2f1ec">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -130,7 +130,13 @@
           </div>
           <div id="hmac-box" class="sig-box">
             <label class="field-label" for="secret-input">Secret</label>
-            <input id="secret-input" type="text" class="mono-input" spellcheck="false" autocomplete="off" placeholder="Enter HMAC secret">
+            <div class="secret-wrap">
+              <input id="secret-input" type="password" class="mono-input secret-input" spellcheck="false" autocomplete="off" placeholder="Enter HMAC secret">
+              <button id="secret-toggle" class="secret-toggle" type="button" aria-label="Show secret" aria-pressed="false" title="Show secret">
+                <svg viewBox="0 0 24 24" class="ico line ico-eye" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg viewBox="0 0 24 24" class="ico line ico-eye-off" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.7A9.4 9.4 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16.8 16.8 0 0 1-3.1 4.1"/><path d="M14.1 14.1a3 3 0 0 1-4.2-4.2"/><path d="M6.4 7.7A16.5 16.5 0 0 0 2.5 12S6 18.5 12 18.5c1.7 0 3.2-.4 4.5-1.1"/></svg>
+              </button>
+            </div>
             <label class="check-row">
               <input id="secret-b64" type="checkbox">
               <span>secret base64 encoded</span>
