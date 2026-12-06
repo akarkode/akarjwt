@@ -230,10 +230,12 @@
     el.asymBox.hidden = isHmac;
   };
 
+  const isSecretB64 = () => el.secretB64.getAttribute("aria-pressed") === "true";
+
   const getSecretBytes = () => {
     const val = el.secretInput.value;
     if (!val) return new Uint8Array(0);
-    if (!el.secretB64.checked) return enc.encode(val);
+    if (!isSecretB64()) return enc.encode(val);
     const cleaned = val.trim().replace(/-/g, "+").replace(/_/g, "/");
     const pad = (4 - (cleaned.length % 4)) % 4;
     const bin = atob(cleaned + "=".repeat(pad));
@@ -654,7 +656,12 @@
     el.secretToggle.setAttribute("aria-label", show ? "Hide secret" : "Show secret");
     el.secretToggle.dataset.tip = show ? "Hide secret" : "Show secret";
   });
-  el.secretB64.addEventListener("change", handleSecretOrPubChange);
+  el.secretB64.addEventListener("click", () => {
+    const next = !isSecretB64();
+    el.secretB64.setAttribute("aria-pressed", String(next));
+    el.secretB64.dataset.tip = next ? "Base64 secret: On" : "Base64 secret: Off";
+    handleSecretOrPubChange();
+  });
   el.pubKey.addEventListener("input", () => {
     autoKeys = false;
     handleSecretOrPubChange();

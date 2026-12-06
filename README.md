@@ -23,6 +23,7 @@ public/
   _headers       Strict CSP (connect-src 'none') and security headers
   app.css        Grid background, blue palette, light and dark theme tokens
   app.js         Web Crypto JWT encode, decode, verify, and UI bindings
+  bg.js          Lightweight interactive canvas node background
   index.html     Centered desktop debugger layout and privacy notice dialog
   logo.svg       akarkode vector mark
   theme.js       Pre-paint theme initialization
