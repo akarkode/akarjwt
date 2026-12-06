@@ -14,7 +14,7 @@
 </head>
 <body>
 <main class="stage">
-  <button id="theme-toggle" class="icon-btn theme-fab" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+  <button id="theme-toggle" class="icon-btn theme-fab" type="button" aria-label="Toggle color theme" data-tip="Toggle theme">
     <svg viewBox="0 0 24 24" class="ico line ico-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
     <svg viewBox="0 0 24 24" class="ico line ico-moon" aria-hidden="true"><path d="M20.2 14.5A8.5 8.5 0 0 1 9.5 3.8a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
   </button>
@@ -56,8 +56,8 @@
             </g>
           </svg>
         </span>
-        <h1 class="title">akarjwt</h1>
-        <span id="status" class="status" data-state="idle">Ready</span>
+        <h1 class="title">jwt</h1>
+        <span id="status" class="status-badge" data-state="idle" role="status" aria-label="Ready" data-tip="Ready" tabindex="0"></span>
       </div>
       <div class="toolbar-right">
         <label class="alg-pick" for="alg">
@@ -77,8 +77,12 @@
             <option value="ES512">ES512</option>
           </select>
         </label>
-        <button id="btn-sample" class="pill-btn" type="button">Sample</button>
-        <button id="btn-clear" class="pill-btn" type="button">Clear</button>
+        <button id="btn-sample" class="act-btn" type="button" aria-label="Load sample JWT" data-tip="Sample JWT">
+          <svg viewBox="0 0 24 24" class="ico line" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 3v4M21 5h-4"/></svg>
+        </button>
+        <button id="btn-clear" class="act-btn" type="button" aria-label="Clear token and fields" data-tip="Clear all">
+          <svg viewBox="0 0 24 24" class="ico line" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="m6.5 7 1 13h9l1-13"/><path d="M10 11v5.5M14 11v5.5"/></svg>
+        </button>
       </div>
     </div>
 
@@ -88,7 +92,10 @@
           <span>Encoded <small>PASTE OR EDIT TOKEN</small></span>
           <div class="head-actions">
             <span id="token-meta" class="meta-text">0 B</span>
-            <button id="copy-token" class="mini-btn" type="button">Copy</button>
+            <button id="copy-token" class="act-btn sm copy-btn" type="button" aria-label="Copy encoded JWT" data-tip="Copy">
+              <svg viewBox="0 0 24 24" class="ico line ico-copy" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg viewBox="0 0 24 24" class="ico line ico-check" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+            </button>
           </div>
         </div>
         <div class="token-wrap">
@@ -107,7 +114,10 @@
         <div class="panel">
           <div class="panel-head">
             <span>Header <small>ALGORITHM &amp; TYPE</small></span>
-            <button id="copy-header" class="mini-btn" type="button">Copy</button>
+            <button id="copy-header" class="act-btn sm copy-btn" type="button" aria-label="Copy decoded header" data-tip="Copy">
+              <svg viewBox="0 0 24 24" class="ico line ico-copy" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg viewBox="0 0 24 24" class="ico line ico-check" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+            </button>
           </div>
           <textarea id="header-input" class="json-input header-json" rows="4" spellcheck="false" autocomplete="off" aria-label="Decoded JWT Header"></textarea>
         </div>
@@ -117,10 +127,18 @@
             <span>Payload <small>DATA</small></span>
             <div class="head-actions">
               <div id="claims-bar" class="claims-bar"></div>
-              <button id="copy-payload" class="mini-btn" type="button">Copy</button>
+              <button id="copy-payload" class="act-btn sm copy-btn" type="button" aria-label="Copy decoded payload" data-tip="Copy">
+                <svg viewBox="0 0 24 24" class="ico line ico-copy" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg viewBox="0 0 24 24" class="ico line ico-check" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+              </button>
             </div>
           </div>
-          <textarea id="payload-input" class="json-input payload-json" rows="7" spellcheck="false" autocomplete="off" aria-label="Decoded JWT Payload"></textarea>
+          <div class="payload-wrap">
+            <textarea id="payload-input" class="json-input payload-json" rows="7" spellcheck="false" autocomplete="off" aria-label="Decoded JWT Payload"></textarea>
+            <button id="payload-expand" class="act-btn sm expand-btn" type="button" aria-label="Expand payload editor" data-tip="Expand">
+              <svg viewBox="0 0 24 24" class="ico line" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
         </div>
 
         <div class="panel">
@@ -132,7 +150,7 @@
             <label class="field-label" for="secret-input">Secret</label>
             <div class="secret-wrap">
               <input id="secret-input" type="password" class="mono-input secret-input" spellcheck="false" autocomplete="off" placeholder="Enter HMAC secret">
-              <button id="secret-toggle" class="secret-toggle" type="button" aria-label="Show secret" aria-pressed="false" title="Show secret">
+              <button id="secret-toggle" class="secret-toggle" type="button" aria-label="Show secret" aria-pressed="false" data-tip="Show secret">
                 <svg viewBox="0 0 24 24" class="ico line ico-eye" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
                 <svg viewBox="0 0 24 24" class="ico line ico-eye-off" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.7A9.4 9.4 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16.8 16.8 0 0 1-3.1 4.1"/><path d="M14.1 14.1a3 3 0 0 1-4.2-4.2"/><path d="M6.4 7.7A16.5 16.5 0 0 0 2.5 12S6 18.5 12 18.5c1.7 0 3.2-.4 4.5-1.1"/></svg>
               </button>
@@ -171,6 +189,29 @@
   <span aria-hidden="true">&middot;</span>
   <button id="notice-open" class="foot-link" type="button">100% local</button>
 </footer>
+
+<div id="payload-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title-group">
+        <h2 id="modal-title">Payload <small>JSON EDITOR</small></h2>
+      </div>
+      <div class="modal-actions">
+        <button id="payload-format" class="act-btn sm" type="button" aria-label="Format payload JSON" data-tip="Format JSON">
+          <svg viewBox="0 0 24 24" class="ico line" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2h-2"/></svg>
+        </button>
+        <button id="payload-save" class="act-btn sm primary" type="button" aria-label="Save payload changes" data-tip="Save">
+          <svg viewBox="0 0 24 24" class="ico line" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        </button>
+        <button id="payload-minimize" class="act-btn sm" type="button" aria-label="Minimize payload editor" data-tip="Minimize">
+          <svg viewBox="0 0 24 24" class="ico line" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+      </div>
+    </div>
+    <textarea id="payload-modal-input" class="json-input payload-json modal-editor" spellcheck="false" autocomplete="off" aria-label="Expanded JWT Payload JSON"></textarea>
+    <div id="payload-modal-error" class="msg-error" hidden></div>
+  </div>
+</div>
 
 <aside id="local-notice" class="notice-pop" role="dialog" aria-labelledby="notice-title" hidden>
   <button id="notice-x" class="notice-close" type="button" aria-label="Close">&times;</button>

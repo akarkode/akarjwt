@@ -14,6 +14,46 @@
     ES512: { type: "ec", name: "ECDSA", curve: "P-521", hash: "SHA-512" }
   };
 
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const ICONS = {
+    valid: [
+      ["path", { d: "M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z" }],
+      ["path", { d: "m9 12 2 2 4-4" }]
+    ],
+    invalid: [
+      ["path", { d: "M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z" }],
+      ["path", { d: "m9.5 9.5 5 5M14.5 9.5l-5 5" }]
+    ],
+    warn: [
+      ["path", { d: "M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z" }],
+      ["path", { d: "M12 8.5v4.2M12 16h.01" }]
+    ],
+    idle: [
+      ["path", { d: "M12 3.5 5 6v5.5c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6z" }]
+    ],
+    clock: [
+      ["circle", { cx: "12", cy: "12", r: "9" }],
+      ["path", { d: "M12 7v5l3 2" }]
+    ],
+    calendar: [
+      ["rect", { x: "3", y: "4.5", width: "18", height: "16.5", rx: "2" }],
+      ["path", { d: "M16 2.5v4M8 2.5v4M3 10h18" }]
+    ]
+  };
+
+  const makeSvg = name => {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", "ico line");
+    svg.setAttribute("aria-hidden", "true");
+    for (const [tag, attrs] of ICONS[name] || ICONS.idle) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      svg.appendChild(node);
+    }
+    return svg;
+  };
+
   const $ = id => document.getElementById(id);
   const el = {
     alg: $("alg"),
@@ -24,6 +64,13 @@
     decodeError: $("decode-error"),
     headerInput: $("header-input"),
     payloadInput: $("payload-input"),
+    payloadExpand: $("payload-expand"),
+    payloadModal: $("payload-modal"),
+    payloadModalInput: $("payload-modal-input"),
+    payloadModalError: $("payload-modal-error"),
+    payloadFormat: $("payload-format"),
+    payloadSave: $("payload-save"),
+    payloadMinimize: $("payload-minimize"),
     claimsBar: $("claims-bar"),
     sigAlgTag: $("sig-alg-tag"),
     hmacBox: $("hmac-box"),
@@ -101,7 +148,9 @@
 
   const setStatus = (state, text) => {
     el.status.dataset.state = state;
-    el.status.textContent = text;
+    el.status.setAttribute("aria-label", text);
+    el.status.dataset.tip = text;
+    el.status.replaceChildren(makeSvg(state));
   };
 
   const renderTokenHighlight = raw => {
@@ -135,31 +184,33 @@
     el.tokenView.scrollLeft = el.tokenInput.scrollLeft;
   };
 
+  const makeClaimBadge = (iconName, variant, tip) => {
+    const badge = document.createElement("span");
+    badge.className = variant ? `claim-ico ${variant}` : "claim-ico";
+    badge.setAttribute("aria-label", tip);
+    badge.dataset.tip = tip;
+    badge.tabIndex = 0;
+    badge.appendChild(makeSvg(iconName));
+    return badge;
+  };
+
   const renderClaims = payload => {
     const frag = document.createDocumentFragment();
     if (payload && typeof payload === "object" && !Array.isArray(payload)) {
       const now = Math.floor(Date.now() / 1000);
       if (typeof payload.exp === "number" && Number.isFinite(payload.exp)) {
-        const p = document.createElement("span");
         const expired = now >= payload.exp;
-        p.className = `claim-pill ${expired ? "expired" : "ok"}`;
-        p.textContent = expired ? "exp: expired" : "exp: valid";
-        p.title = `Expires: ${new Date(payload.exp * 1000).toLocaleString()}`;
-        frag.appendChild(p);
+        const when = new Date(payload.exp * 1000).toLocaleString();
+        const tip = expired ? `exp: expired (${when})` : `exp: valid (${when})`;
+        frag.appendChild(makeClaimBadge("clock", expired ? "expired" : "ok", tip));
       }
       if (typeof payload.nbf === "number" && Number.isFinite(payload.nbf) && now < payload.nbf) {
-        const p = document.createElement("span");
-        p.className = "claim-pill";
-        p.textContent = "nbf: future";
-        p.title = `Not before: ${new Date(payload.nbf * 1000).toLocaleString()}`;
-        frag.appendChild(p);
+        const when = new Date(payload.nbf * 1000).toLocaleString();
+        frag.appendChild(makeClaimBadge("clock", "warn", `nbf: active ${when}`));
       }
       if (typeof payload.iat === "number" && Number.isFinite(payload.iat)) {
-        const p = document.createElement("span");
-        p.className = "claim-pill";
-        p.textContent = "iat";
-        p.title = `Issued at: ${new Date(payload.iat * 1000).toLocaleString()}`;
-        frag.appendChild(p);
+        const when = new Date(payload.iat * 1000).toLocaleString();
+        frag.appendChild(makeClaimBadge("calendar", "", `iat: ${when}`));
       }
     }
     el.claimsBar.replaceChildren(frag);
@@ -490,10 +541,46 @@
     if (!value) return;
     try {
       await navigator.clipboard.writeText(value);
-      const prev = btn.textContent;
-      btn.textContent = "Copied";
-      setTimeout(() => { btn.textContent = prev; }, 1200);
+      btn.dataset.copied = "true";
+      btn.dataset.tip = "Copied";
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        delete btn.dataset.copied;
+        btn.dataset.tip = "Copy";
+      }, 1200);
     } catch {}
+  };
+
+  const validateModalJson = () => {
+    try {
+      const parsed = JSON.parse(el.payloadModalInput.value);
+      el.payloadModalInput.classList.remove("err");
+      el.payloadModalError.hidden = true;
+      return { ok: true, parsed };
+    } catch (err) {
+      el.payloadModalInput.classList.add("err");
+      el.payloadModalError.hidden = false;
+      el.payloadModalError.textContent = err instanceof Error ? err.message : "Invalid JSON";
+      return { ok: false };
+    }
+  };
+
+  const openPayloadModal = () => {
+    const raw = el.payloadInput.value;
+    try {
+      el.payloadModalInput.value = raw.trim() ? JSON.stringify(JSON.parse(raw), null, 2) : "";
+    } catch {
+      el.payloadModalInput.value = raw;
+    }
+    el.payloadModalInput.classList.remove("err");
+    el.payloadModalError.hidden = true;
+    el.payloadModal.hidden = false;
+    el.payloadModalInput.focus();
+  };
+
+  const closePayloadModal = () => {
+    el.payloadModal.hidden = true;
+    el.payloadExpand.focus();
   };
 
   const applyTheme = theme => {
@@ -523,6 +610,34 @@
     encodeFromDecoded();
   });
 
+  el.payloadExpand.addEventListener("click", openPayloadModal);
+  el.payloadMinimize.addEventListener("click", closePayloadModal);
+  el.payloadModal.addEventListener("click", e => {
+    if (e.target === el.payloadModal) closePayloadModal();
+  });
+  el.payloadModalInput.addEventListener("input", () => {
+    if (!el.payloadModalInput.value.trim()) {
+      el.payloadModalInput.classList.remove("err");
+      el.payloadModalError.hidden = true;
+      return;
+    }
+    validateModalJson();
+  });
+  el.payloadFormat.addEventListener("click", () => {
+    const res = validateModalJson();
+    if (res.ok) {
+      el.payloadModalInput.value = JSON.stringify(res.parsed, null, 2);
+    }
+  });
+  el.payloadSave.addEventListener("click", async () => {
+    const res = validateModalJson();
+    if (!res.ok) return;
+    el.payloadInput.value = JSON.stringify(res.parsed, null, 2);
+    lastSource = "decoded";
+    await encodeFromDecoded();
+    closePayloadModal();
+  });
+
   const handleSecretOrPubChange = () => {
     if (lastSource === "token") {
       decodeFromToken();
@@ -537,7 +652,7 @@
     el.secretInput.type = show ? "text" : "password";
     el.secretToggle.setAttribute("aria-pressed", String(show));
     el.secretToggle.setAttribute("aria-label", show ? "Hide secret" : "Show secret");
-    el.secretToggle.title = show ? "Hide secret" : "Show secret";
+    el.secretToggle.dataset.tip = show ? "Hide secret" : "Show secret";
   });
   el.secretB64.addEventListener("change", handleSecretOrPubChange);
   el.pubKey.addEventListener("input", () => {
@@ -585,7 +700,13 @@
   el.noticeClose.addEventListener("click", dismissNotice);
   el.noticeX.addEventListener("click", dismissNotice);
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && !el.notice.hidden) dismissNotice();
+    if (e.key === "Escape") {
+      if (!el.payloadModal.hidden) {
+        closePayloadModal();
+        return;
+      }
+      if (!el.notice.hidden) dismissNotice();
+    }
   });
 
   if (el.year) {
